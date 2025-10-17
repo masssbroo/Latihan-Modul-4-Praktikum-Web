@@ -1,0 +1,212 @@
+/* --- 1. Global Styles & Variables --- */
+:root {
+    --font-family: 'Montserrat', sans-serif;
+    --text-color: #333333;
+    --text-light: #888888;
+    --border-color: #e5e5e5;
+    --background-color: #ffffff;
+    --accent-color: #a0c4d9; /* Warna biru dari logo */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    color: var(--text-color);
+    background-color: var(--background-color);
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+a {
+    text-decoration: none;
+    color: var(--text-color);
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--accent-color);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* --- 2. Header & Navigation --- */
+.site-header {
+    padding: 30px 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo-container {
+    margin-bottom: 20px;
+}
+
+.logo-container img {
+    max-height: 50px; /* Atur ukuran logo */
+}
+
+.main-navigation ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.main-navigation a {
+    font-weight: 500;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+}
+
+.search-form {
+    display: none; /* Disembunyikan karena di contoh tidak ada input box, hanya link */
+}
+
+/* Di contoh, 'Search' adalah link, mari kita sesuaikan */
+.main-navigation ul {
+    position: relative;
+    padding-right: 100px; /* Beri ruang untuk search */
+}
+.search-link {
+    position: absolute;
+    right: 0;
+    border: 1px solid var(--border-color);
+    padding: 5px 15px;
+}
+/* Untuk menyederhanakan, kita gabungkan 'Search' di navigasi */
+.main-navigation ul {
+    padding-right: 0;
+}
+
+.header-divider {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin-bottom: 40px;
+}
+
+/* --- 3. Main Layout (Content & Sidebar) --- */
+.main-content-area {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Konten 2/3, Sidebar 1/3 */
+    gap: 50px;
+}
+
+/* --- 4. Main Content (Recipe Grid) --- */
+.content-main .section-title {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.recipe-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 kolom resep */
+    gap: 30px;
+}
+
+.recipe-card img {
+    width: 100%;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.recipe-card h3 {
+    font-size: 0.8rem;
+    text-align: center;
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+/* --- 5. Sidebar --- */
+.sidebar .widget {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.widget-title {
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.profile-picture {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%; /* Membuat gambar bulat */
+    object-fit: cover;
+    margin-bottom: 20px;
+}
+
+.sidebar p {
+    font-size: 0.95rem;
+    color: var(--text-light);
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.social-icons a {
+    font-size: 1.2rem;
+    color: var(--text-color);
+}
+
+.sidebar-divider {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 0 auto 40px;
+    width: 50px;
+}
+
+.newsletter-widget {
+    background-color: #f9f9f9;
+    padding: 30px 20px;
+}
+
+.newsletter-widget h4 {
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* --- 6. Responsive (Untuk Mobile) --- */
+@media (max-width: 900px) {
+    .main-content-area {
+        grid-template-columns: 1fr; /* Layout menjadi 1 kolom */
+    }
+    .sidebar {
+        margin-top: 50px;
+    }
+}
+
+@media (max-width: 600px) {
+    .recipe-grid {
+        grid-template-columns: 1fr; /* Resep menjadi 1 kolom */
+    }
+    .main-navigation ul {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .site-header {
+        padding: 20px 0;
+    }
+}
